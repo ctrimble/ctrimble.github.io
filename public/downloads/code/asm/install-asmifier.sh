@@ -1,5 +1,8 @@
 #!/usr/bin/bash
 
-printf '#!/bin/sh\n\nexec java -classpath "$0" org.objectweb.asm.util.ASMifier "$@"\n\n' > ~/bin/asmifier
-curl 'http://central.maven.org/maven2/org/ow2/asm/asm-all/5.0.1/asm-all-5.0.1.jar' >> ~/bin/asmifier
+mkdir -p ~/bin ~/.asmifier
+for jar in asm asm-util; do
+  curl -fo ~/.asmifier/$jar.jar "https://repo1.maven.org/maven2/org/ow2/asm/$jar/9.11.1/$jar-9.11.1.jar"
+done
+printf '#!/bin/sh\nexec java -cp "$HOME/.asmifier/*" org.objectweb.asm.util.ASMifier "$@"\n' > ~/bin/asmifier
 chmod +x ~/bin/asmifier

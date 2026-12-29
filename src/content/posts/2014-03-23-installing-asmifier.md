@@ -34,6 +34,17 @@ so an easy way to get ASMifier running is to get the all jar on the path, prepen
 and mark it as executable.  Assuming that `~/bin` is on your path, these commands will add an `asmifier` command
 to your shell.
 
+> **Update, December 2026:** The download address below is gone, and ASM 5 can't read classes from newer versions of Java. These commands install ASM 9.11.1 instead. They also need `~/bin` on your path.
+
+```
+mkdir -p ~/bin ~/.asmifier
+for jar in asm asm-util; do
+  curl -fo ~/.asmifier/$jar.jar "https://repo1.maven.org/maven2/org/ow2/asm/$jar/9.11.1/$jar-9.11.1.jar"
+done
+printf '#!/bin/sh\nexec java -cp "$HOME/.asmifier/*" org.objectweb.asm.util.ASMifier "$@"\n' > ~/bin/asmifier
+chmod +x ~/bin/asmifier
+```
+
     printf '#!/bin/sh\n\nexec java -classpath "$0" org.objectweb.asm.util.ASMifier "$@"\n\n' > ~/bin/asmifier
     curl 'http://central.maven.org/maven2/org/ow2/asm/asm-all/5.0.1/asm-all-5.0.1.jar' >> ~/bin/asmifier
     chmod +x ~/bin/asmifier
