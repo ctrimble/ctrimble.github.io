@@ -1,0 +1,15 @@
+---
+import Page from '../../../layouts/Page.astro';
+import PostList from '../../../components/PostList.astro';
+import { getCategories, getPosts } from '../../../lib/site';
+
+const posts = await getPosts();
+const categories = await getCategories();
+---
+<Page title="Articles" description="Every article on this site, newest first.">
+  <main id="main" class="text">
+    <h1>Articles</h1>
+    <PostList posts={posts} />
+    <p class="meta">{categories.map(({ slug, name }) => <a href={`/blog/categories/${slug}/`}>{name}</a>)}</p>
+  </main>
+</Page>

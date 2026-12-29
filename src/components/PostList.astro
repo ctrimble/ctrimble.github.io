@@ -1,0 +1,14 @@
+---
+import { longDate } from '../lib/site';
+
+const { posts } = Astro.props;
+const years = [...new Set(posts.map((post: any) => post.year))];
+---
+{years.map((year) => (
+  <h2>{year}</h2>
+  <ul class="posts">
+    {posts.filter((post: any) => post.year === year).map((post: any) => (
+      <li><a href={post.path}>{post.title}</a> <time datetime={post.date.toISOString()}>{longDate(post.date)}</time></li>
+    ))}
+  </ul>
+))}

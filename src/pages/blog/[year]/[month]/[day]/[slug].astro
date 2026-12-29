@@ -1,0 +1,28 @@
+---
+import { render } from 'astro:content';
+import Page from '../../../../../layouts/Page.astro';
+import { getPosts, longDate, slugify } from '../../../../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => {
+    const { year, month, day, slug } = post;
+    return { params: { year, month, day, slug }, props: { post } };
+  });
+}
+const { post } = Astro.props;
+const { Content } = await render(post.post);
+const plain = (post.post.body ?? '').split(/\n\s*\n/)[0].replace(/\s+/g, ' ').trim();
+const description = plain.length > 155 ? `${plain.slice(0, 155).replace(/\s\S*$/, '')}…` : plain;
+---
+<Page title={post.title} description={description} type="article">
+  <main id="main" class="text">
+    <article>
+      <h1>{post.title}</h1>
+      <p class="meta">
+        <time datetime={post.date.toISOString()}>{longDate(post.date)}</time>
+        {post.categories.map((name: string) => <a href={`/blog/categories/${slugify(name)}/`}>{name}</a>)}
+      </p>
+      <Content />
+    </article>
+  </main>
+</Page>

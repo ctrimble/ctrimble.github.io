@@ -1,0 +1,30 @@
+---
+import { site, slugify } from '../lib/site';
+import type { Group } from '../lib/projects';
+
+const { groups } = Astro.props as { groups: Group[] };
+---
+{groups.map(({ name, parts }) => (
+  <section class="group" id={slugify(name)}>
+    <h2>{name}</h2>
+    <div>
+      {parts.map((part) => (
+        <>
+          {part.name && <h3>{part.name}</h3>}
+          <ul>
+            {part.projects.map((project) => (
+              <li>
+                <div>
+                  <a href={project.featured ? `#${project.featured}` : `${site.github}/${project.repo}`}>{project.name}</a>
+                  {project.topics?.map((topic) => <small>{topic}</small>)}
+                </div>
+                <p>{project.about}</p>
+                <span>{project.uses}, {project.years}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </div>
+  </section>
+))}

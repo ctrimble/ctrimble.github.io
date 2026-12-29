@@ -1,0 +1,145 @@
+---
+import Page from '../layouts/Page.astro';
+import Name from '../components/Name.astro';
+import Changes from '../components/Changes.astro';
+import Groups from '../components/Groups.astro';
+import Orders from '../components/Orders.astro';
+import Swaps from '../components/Swaps.astro';
+import Depth from '../components/Depth.astro';
+import { site, getPosts } from '../lib/site';
+import { title } from '../lib/title';
+import { rank } from '../lib/orders';
+import { themes, longTail } from '../lib/projects';
+
+const [latest] = await getPosts();
+const count = longTail.flatMap(({ parts }) => parts.flatMap(({ projects }) => projects)).length;
+const orders = rank(site.fullName.toLowerCase().replace(/ /g, '')).count.toLocaleString('en-US');
+const xml = `<book id="dune" pages="412">
+  <title>Dune</title>
+  <note>Skip <em>nothing</em>.</note>
+</book>`;
+const xon = `book id="dune" pages="412" [
+  title [ "Dune" ]
+  note [ "Skip " em [ "nothing" ] "." ]
+]`;
+---
+<Page description="Christian Trimble’s open source projects: Java Combinatorics, XON, Chlorine, discfs and older ones.">
+  <header class="hero">
+    <Name />
+    <div class="intro">
+      <p>{site.subtitle}</p>
+      <a href={site.github}>ctrimble on GitHub</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="featured">
+    <section class="project" id="combinatorics">
+      <div>
+        <h2>Java Combinatorics</h2>
+        <p>Lists the combinations and permutations of anything, in 14 different orders. It can jump straight to any result by its number, so a list can be far too long to ever finish.</p>
+        <p class="state">Java 17 or later. Version 0.3.0, a complete rewrite, is on its way to Maven Central.</p>
+        <p class="links"><a href="/combinatorics/">Guide</a> <a href="https://github.com/ctrimble/combinatorics">Code</a></p>
+      </div>
+      <figure>
+        <Changes />
+        <figcaption>All 24 orders of 1, 2, 3 and 4. Each step swaps two neighbors, the way bell ringers do it.</figcaption>
+      </figure>
+    </section>
+
+    <section class="project pale" id="xon">
+      <div>
+        <h2>XON</h2>
+        <p>XML without the paperwork. The same information as an XML document, written more like JSON, and it converts both ways without losing anything.</p>
+        <p class="state">Version 0.4, an experiment. For Java, JavaScript and VS Code.</p>
+        <p class="links"><a href="/xon/">See it beside XML</a> <a href="https://github.com/ctrimble/xon">Code</a></p>
+      </div>
+      <figure class="sheets">
+        <div><b>XML</b><pre tabindex="0" aria-label="A book in XML"><code>{xml}</code></pre></div>
+        <div><b>XON</b><pre tabindex="0" aria-label="The same book in XON"><code>{xon}</code></pre></div>
+      </figure>
+    </section>
+
+    <section class="project ink" id="chlorine">
+      <div>
+        <h2>Chlorine</h2>
+        <p>Find and replace for Java method calls, applied as the JVM loads each class. It runs as a Java agent, or as a sandbox built so the code inside can’t get around the rules.</p>
+        <p class="state">Java 25 or later. Not on Maven Central yet, so build it from source.</p>
+        <p class="links"><a href="/chlorine/">Guide</a> <a href="https://github.com/ctrimble/chlorine">Code</a></p>
+      </div>
+      <figure class="element">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="3" y="3" width="114" height="114" />
+          <text x="14" y="32" class="number">17</text>
+          <text x="60" y="88" text-anchor="middle" class="symbol">Cl</text>
+        </svg>
+        <dl>
+          <div><dt><span>The code says</span><code>System.currentTimeMillis()</code></dt><dd><span>The JVM runs</span><code>FixedClock.millis()</code></dd></div>
+          <div><dt><span>The code says</span><code>System.exit(1)</code></dt><dd><span>The JVM runs</span><code>throw new SecurityException()</code></dd></div>
+        </dl>
+      </figure>
+    </section>
+
+    <section class="project" id="discfs">
+      <div>
+        <h2>discfs</h2>
+        <p>For CDs that were ripped to one FLAC file each. Plex and Jellyfin see a folder of songs instead, and the rips stay exactly as they are.</p>
+        <p class="state">Version 0.2.0, for Linux and NASes with Docker. Written by Claude Code.</p>
+        <p class="links"><a href="https://github.com/ctrimble/discfs">Set it up</a></p>
+      </div>
+      <figure class="files">
+        <div>
+          <b>What you have</b>
+          <ul><li class="disc">Long Album (Disc 1).flac</li><li class="disc">Long Album (Disc 2).flac</li></ul>
+        </div>
+        <div>
+          <b>What Plex sees</b>
+          <ul><li class="folder">Example Band<ul><li class="folder">Long Album<ul><li>101 - First Song.flac</li><li>102 - Second Song.flac</li><li>201 - First Song of Disc Two.flac</li></ul></li></ul></li></ul>
+        </div>
+      </figure>
+    </section>
+
+    </div>
+
+    <div class="groups">
+      <Groups groups={themes} />
+      <p class="more"><a href="/long-tail/">The long tail</a> has {count} smaller and older projects.</p>
+      {latest && <p>There’s also an article from {latest.year}: <a href={latest.path}>{latest.title}</a>.</p>}
+    </div>
+  </main>
+
+  <!-- What the old title features. src/scripts/swap.ts puts it in place of the featured projects above. -->
+  <template id="other">
+    <section class="project ink">
+      <div>
+        <h2>Java Combinatorics</h2>
+        <p>The 22 letters in the name at the top have {orders} different orders. This library goes straight to any of them by its number, and it can tell you the number of any order you give it.</p>
+        <p class="state">The third one down might look familiar.</p>
+        <p class="links"><a href="/combinatorics/">Guide</a> <a href="https://github.com/ctrimble/combinatorics">Code</a></p>
+      </div>
+      <figure><Orders title={title} /></figure>
+    </section>
+
+    <section class="project pale">
+      <div>
+        <h2>Graphene</h2>
+        <p>Large graph computations on a graphics card, with Java and OpenCL. It works out combinations and permutations right on the card.</p>
+        <p class="state">This project is a toy. You have been warned.</p>
+        <p class="links"><a href="https://github.com/ctrimble/graphene">Code</a></p>
+      </div>
+      <figure>
+        <Swaps />
+        <figcaption>The 24 orders of 1, 2, 3 and 4 again, as a graph. Each line swaps two numbers that are one apart.</figcaption>
+      </figure>
+    </section>
+
+    <section class="project">
+      <div>
+        <h2>Portrait Mode</h2>
+        <p>Scripts that get iPhone Portrait mode photos ready for the Portrait, a holographic display by Looking Glass. Drop a photo in a shared folder, and it comes out with its depth map beside it.</p>
+        <p class="state">For a Mac with Homebrew.</p>
+        <p class="links"><a href="https://github.com/ctrimble/portrait-mode">Code</a></p>
+      </div>
+      <figure><Depth /></figure>
+    </section>
+  </template>
+</Page>

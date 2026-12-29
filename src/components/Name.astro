@@ -1,0 +1,9 @@
+---
+import { site } from '../lib/site';
+
+const letters = [...site.fullName];
+---
+<h1 class="anagram" style={`--n:${letters.length}`}>
+  <button type="button" aria-label={site.fullName}>{letters.map((char) => <span aria-hidden="true">{char}</span>)}</button>
+</h1>
+<script>import '../scripts/name';</script>

@@ -1,0 +1,24 @@
+---
+// A picture and its depth map, side by side, the way the scripts write them. The same shapes twice, with other fills.
+const views = [
+  { name: 'The photo', sky: '#f4b860', sun: '#fff3d0', far: '#d9774f', hill: '#8f3f52', table: '#3a2438', brim: '#14192b', crown: '#1c2440', band: '#e8543f' },
+  { name: 'How near everything is', sky: '#0c0c0c', sun: '#0c0c0c', far: '#3c3c3c', hill: '#686868', table: '#a9a9a9', brim: '#f6f6f6', crown: '#e2e2e2', band: '#eaeaea' },
+];
+---
+<div class="depth">
+  {views.map((view) => (
+    <div>
+      <svg viewBox="0 0 300 380" aria-hidden="true">
+        <rect width="300" height="380" fill={view.sky} />
+        <circle cx="212" cy="104" r="42" fill={view.sun} />
+        <path d="M0 214L62 150L112 196L176 132L238 200L300 158V380H0Z" fill={view.far} />
+        <path d="M0 262C70 206 142 236 196 252S276 232 300 224V380H0Z" fill={view.hill} />
+        <path d="M0 318H300V380H0Z" fill={view.table} />
+        <path d="M92 296C86 190 104 164 150 164S214 190 208 296Z" fill={view.crown} />
+        <path d="M90 268C122 281 178 281 210 268L209 299C176 311 124 311 91 299Z" fill={view.band} />
+        <path d="M34 286C52 306 92 298 92 296C124 311 176 311 208 296C208 298 248 306 266 286C262 326 212 342 150 342S38 326 34 286Z" fill={view.brim} />
+      </svg>
+      <b>{view.name}</b>
+    </div>
+  ))}
+</div>

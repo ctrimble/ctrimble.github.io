@@ -1,0 +1,17 @@
+---
+import Page from '../../../../layouts/Page.astro';
+import PostList from '../../../../components/PostList.astro';
+import { getCategories } from '../../../../lib/site';
+
+export async function getStaticPaths() {
+  return (await getCategories()).map(({ slug, name, posts }) => ({ params: { category: slug }, props: { name, posts } }));
+}
+const { name, posts } = Astro.props;
+---
+<Page title={`Articles on ${name}`} description={`Articles on ${name}, newest first.`}>
+  <main id="main" class="text">
+    <h1>Articles on {name}</h1>
+    <PostList posts={posts} />
+    <p class="meta"><a href="/blog/archives/">All articles</a> <a href={`/blog/categories/${Astro.params.category}/atom.xml`}>Feed</a></p>
+  </main>
+</Page>

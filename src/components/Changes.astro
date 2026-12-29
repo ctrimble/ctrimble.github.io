@@ -1,0 +1,21 @@
+---
+import { plainChanges } from '../lib/changes';
+
+const rows = plainChanges(4);
+const step = 24, gap = 46, left = 34, top = 24;
+const width = left * 2 + step * (rows.length - 1), height = top * 2 + gap * 3;
+const at = (i: number, value: number) => ({ x: left + i * step, y: top + rows[i].indexOf(value) * gap });
+const path = (value: number) =>
+  rows.map((_, i) => {
+    const { x, y } = at(i, value);
+    if (!i) return `M${x} ${y}`;
+    const before = at(i - 1, value);
+    return before.y === y ? `L${x} ${y}` : `C${before.x + step / 2} ${before.y} ${x - step / 2} ${y} ${x} ${y}`;
+  }).join('');
+---
+<svg class="changes" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="The 24 orders of 1, 2, 3 and 4, drawn as four strands. Each step swaps two neighbors.">
+  {[1, 2, 3, 4].map((value) => <path class={value === 4 ? 'lead' : undefined} d={path(value)} />)}
+  {[0, rows.length - 1].map((i) => rows[i].map((value) => (
+    <text class={value === 4 ? 'lead' : undefined} x={at(i, value).x + (i ? 18 : -18)} y={at(i, value).y + 7} text-anchor="middle">{value}</text>
+  )))}
+</svg>

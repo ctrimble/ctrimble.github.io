@@ -1,0 +1,62 @@
+---
+import '@fontsource-variable/inconsolata/wdth.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '../styles/site.css';
+import { site } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description: string;
+  type?: 'website' | 'article';
+}
+const { title, description, type = 'website' } = Astro.props;
+const home = Astro.url.pathname === '/';
+const address = new URL(Astro.url.pathname, site.url).href;
+const image = `${site.url}/share.png`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} - ${site.title}` : site.title}</title>
+    <meta name="author" content={site.title} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={address} />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/atom+xml" title={site.title} href="/atom.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={address} />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:title" content={title ?? site.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.fullName}, with a line leading away from each letter.`} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    {!home && (
+      <header class="bar">
+        <a class="name" href="/">{site.title}</a>
+        <a href={site.github}>GitHub</a>
+      </header>
+    )}
+    <slot />
+    <footer>
+      <p class="name">{site.title}</p>
+      <nav aria-label="More">
+        {!home && <a href="/">Projects</a>}
+        <a href="/long-tail/">The long tail</a>
+        <a href="/blog/archives/">Articles</a>
+        <a href="/atom.xml">Feed</a>
+        <a href={site.github}>GitHub</a>
+      </nav>
+    </footer>
+  </body>
+</html>

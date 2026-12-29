@@ -1,0 +1,30 @@
+---
+// Every order of 1, 2, 3 and 4 is a point in space, and points that differ by a swap of neighbors in value are joined.
+import { plainChanges } from '../lib/changes';
+
+const points = plainChanges(4);
+const dot = (a: number[], b: number[]) => a.reduce((sum, n, i) => sum + n * b[i], 0);
+// Three directions that are square to each other and to 1, 1, 1, 1, then a turn to see it from the side.
+const flat = points.map((p) => {
+  const [x, y, z] = [[1, -1, 0, 0], [1, 1, -2, 0], [1, 1, 1, -3]].map((axis) => dot(p, axis) / Math.hypot(...axis));
+  const turn = 0.42, tilt = 0.36;
+  const x1 = x * Math.cos(turn) + z * Math.sin(turn), z1 = z * Math.cos(turn) - x * Math.sin(turn);
+  return { x: x1, y: y * Math.cos(tilt) - z1 * Math.sin(tilt), z: z1 * Math.cos(tilt) + y * Math.sin(tilt) };
+});
+const place = ({ x, y, z }: (typeof flat)[number]) => {
+  const near = 9 / (9 - z);
+  return { x: +(300 + x * near * 98).toFixed(1), y: +(215 + y * near * 88).toFixed(1), near: (z + 2.3) / 4.6 };
+};
+const at = flat.map(place);
+const lines = points.flatMap((a, i) =>
+  points.slice(i + 1).flatMap((b, j) => {
+    const changed = a.map((n, k) => Math.abs(n - b[k])).filter(Boolean);
+    return changed.length === 2 && changed[0] === 1 && changed[1] === 1 ? [[at[i], at[i + 1 + j]]] : [];
+  }),
+).sort((a, b) => a[0].near + a[1].near - b[0].near - b[1].near);
+if (points.length !== 24 || lines.length !== 36) throw new Error('that is not the right shape');
+---
+<svg class="swaps" viewBox="0 0 600 430" role="img" aria-label="A solid shape with 24 corners and 36 edges.">
+  {lines.map(([a, b]) => <path d={`M${a.x} ${a.y}L${b.x} ${b.y}`} stroke-width={(2 + (a.near + b.near) * 2.6).toFixed(1)} opacity={(0.4 + (a.near + b.near) * 0.3).toFixed(2)} />)}
+  {at.map((p, i) => ({ ...p, i })).sort((a, b) => a.near - b.near).map((p) => <circle cx={p.x} cy={p.y} r={(5 + p.near * 7).toFixed(1)} />)}
+</svg>

@@ -1,0 +1,12 @@
+---
+import Page from '../../layouts/Page.astro';
+import Groups from '../../components/Groups.astro';
+import { longTail } from '../../lib/projects';
+---
+<Page title="The long tail" description="Christian Trimble’s smaller and older open source projects.">
+  <main id="main" class="groups tail">
+    <h1>The long tail</h1>
+    <p class="lead">Smaller and older projects. Not much has changed in most of these for years, but the code is still there.</p>
+    <Groups groups={longTail} />
+  </main>
+</Page>

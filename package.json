@@ -1,0 +1,19 @@
+{
+  "name": "xiantrimble.com",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/inconsolata": "^6.0.1",
+    "astro": "^7.5.4",
+    "motion": "^15.0.3"
+  }
+}

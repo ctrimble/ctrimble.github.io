@@ -1,0 +1,19 @@
+---
+// Four of the orders of the letters in the name: the first, the name, the old title and the last.
+import { rank } from '../lib/orders';
+import { site } from '../lib/site';
+
+const letters = (text: string) => text.toLowerCase().replace(/[^a-z]/g, '');
+const { title } = Astro.props;
+const sorted = [...letters(site.fullName)].sort().join('');
+const words = [sorted, letters(site.fullName), letters(title), [...sorted].reverse().join('')];
+const rows = words.map((word) => ({ word, ...rank(word) }));
+---
+<ol class="orders">
+  {rows.map(({ word, rank }, i) => (
+    <li class={i === 2 ? 'lead' : undefined}>
+      <span>{rank.toLocaleString('en-US')}</span>
+      <b>{[...word].map((letter) => <i>{letter}</i>)}</b>
+    </li>
+  ))}
+</ol>
