@@ -38,4 +38,8 @@ categories: [Java]
   `/combinatorics/` and `/xon/`, are served under it.
 - **The addresses from 2014.** `npm test` has the list.
 
-`node scripts/share-image.mjs` draws the picture that link previews show, from `scripts/share.svg`.
+## Link previews
+
+`node scripts/cards.mjs` draws the pictures that link previews show, `public/cards`, from the drawings in
+`scripts/cards`. An article gets its own when the picture is named like its address, such as
+`my-title.png`. Apps remember a picture by its address, so give a changed one a new name.

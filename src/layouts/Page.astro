@@ -8,11 +8,14 @@ interface Props {
   title?: string;
   description: string;
   type?: 'website' | 'article';
+  /** The link preview, where it differs from the page: its title, text and picture, from public/cards. */
+  card?: { title?: string; description?: string; image?: string; alt?: string };
 }
-const { title, description, type = 'website' } = Astro.props;
+const { title, description, type = 'website', card = {} } = Astro.props;
 const home = Astro.url.pathname === '/';
 const address = new URL(Astro.url.pathname, site.url).href;
-const image = `${site.url}/share.png`;
+const image = `${site.url}/cards/${card.image ?? 'projects.png'}`;
+const alt = card.alt ?? 'Christian Trimble, open source projects, beside a mark for each of Java Combinatorics, XON, Chlorine and discfs.';
 ---
 <!doctype html>
 <html lang="en">
@@ -30,13 +33,13 @@ const image = `${site.url}/share.png`;
     <meta property="og:type" content={type} />
     <meta property="og:url" content={address} />
     <meta property="og:site_name" content={site.title} />
-    <meta property="og:title" content={title ?? site.title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={card.title ?? title ?? site.title} />
+    <meta property="og:description" content={card.description ?? description} />
     <meta property="og:image" content={image} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.fullName}, with a line leading away from each letter.`} />
+    <meta property="og:image:alt" content={alt} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>

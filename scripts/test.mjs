@@ -36,6 +36,13 @@ for (const page of pages) {
   assert(!html.includes('http://xiantrimble.com'), `${page} links to xiantrimble.com without https`);
 }
 
+// Every page has a link preview with a picture that is there, and the article has its own.
+for (const page of pages) {
+  const image = read(page).match(/property="og:image" content="https:\/\/xiantrimble\.com(\/[^"]+)"/)?.[1];
+  assert(image && isFile(image), `${page} has no picture for link previews`);
+}
+assert(read('blog/2014/03/23/installing-asmifier/index.html').includes('/cards/installing-asmifier.png'));
+
 // Feed readers know the old posts by these, http and all.
 for (const id of ['2014/02/27/welcome', '2014/03/23/installing-asmifier']) {
   assert(read('atom.xml').includes(`<id>http://xiantrimble.com/blog/${id}</id>`), `the feed has a new id for ${id}`);
