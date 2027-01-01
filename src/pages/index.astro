@@ -14,6 +14,16 @@ import { themes, longTail } from '../lib/projects';
 const [latest] = await getPosts();
 const count = longTail.flatMap(({ parts }) => parts.flatMap(({ projects }) => projects)).length;
 const orders = rank(site.fullName.toLowerCase().replace(/ /g, '')).count.toLocaleString('en-US');
+// Its name may change. The address of its site follows the repository's name, and scripts/test.mjs lists that too.
+const bindery = { name: 'Schema Bindery', repo: 'schema-bindery' };
+const schema = `"pages": {
+  "type": "integer",
+  "minimum": 1
+}`;
+const java = `@Property("pages")
+@Type("integer")
+@Minimum("1")
+private Long pages;`;
 const xml = `<book id="dune" pages="412">
   <title>Dune</title>
   <note>Skip <em>nothing</em>.</note>
@@ -24,7 +34,7 @@ const xon = `book id="dune" pages="412" [
 ]`;
 ---
 <Page
-  description="Christian Trimble’s open source projects: Java Combinatorics, XON, Chlorine, discfs and older ones."
+  description={`Christian Trimble’s open source projects: Java Combinatorics, XON, Chlorine, ${bindery.name}, discfs and older ones.`}
   card={{ title: 'Christian Trimble’s open source projects', description: 'Java Combinatorics, XON, Chlorine, discfs and more.' }}
 >
   <header class="hero">
@@ -79,6 +89,20 @@ const xon = `book id="dune" pages="412" [
           <div><dt><span>The code says</span><code>System.currentTimeMillis()</code></dt><dd><span>The JVM runs</span><code>FixedClock.millis()</code></dd></div>
           <div><dt><span>The code says</span><code>System.exit(1)</code></dt><dd><span>The JVM runs</span><code>throw new SecurityException()</code></dd></div>
         </dl>
+      </figure>
+    </section>
+
+    <section class="project pale" id={bindery.repo}>
+      <div>
+        <h2>{bindery.name}</h2>
+        <p>Turns JSON Schema documents into Java classes that read, write and check JSON. Every rule stays on the class as an annotation, so you can get the schema back.</p>
+        <p class="state">Java 17 or later, with Jackson or Gson. Not on Maven Central yet, so build it from source.</p>
+        <p class="links"><a href={`/${bindery.repo}/`}>Guide</a> <a href={`${site.github}/${bindery.repo}`}>Code</a></p>
+      </div>
+      <figure class="sheets pair">
+        <div><b>JSON Schema</b><pre tabindex="0" aria-label="A book’s pages in JSON Schema"><code>{schema}</code></pre></div>
+        <div><b>Java</b><pre tabindex="0" aria-label="The same pages in Java"><code>{java}</code></pre></div>
+        <figcaption>A rule for the pages of a book, and the Java that keeps it. For a book with 0 pages, the check says “/pages must be more than or equal to 1”.</figcaption>
       </figure>
     </section>
 

@@ -22,7 +22,7 @@ for (const path of old) assert(served(path), `${path} is gone`);
 assert.equal(read('CNAME').trim(), 'xiantrimble.com');
 
 // A folder here would hide the site of a project with the same name.
-const projects = ['combinatorics', 'xon', 'chlorine'];
+const projects = ['combinatorics', 'xon', 'chlorine', 'schema-bindery'];
 for (const name of [...projects, 'discfs', 'neon']) assert(!existsSync(join(dist, name)), `/${name} belongs to a project`);
 
 // Links inside the site lead somewhere, and the ones to its own domain use https.
