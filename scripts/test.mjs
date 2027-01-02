@@ -22,8 +22,12 @@ for (const path of old) assert(served(path), `${path} is gone`);
 assert.equal(read('CNAME').trim(), 'xiantrimble.com');
 
 // A folder here would hide the site of a project with the same name.
-const projects = ['combinatorics', 'xon', 'chlorine', 'schema-bindery'];
+const projects = ['combinatorics', 'xon', 'chlorine', 'schemason'];
 for (const name of [...projects, 'discfs', 'neon']) assert(!existsSync(join(dist, name)), `/${name} belongs to a project`);
+
+// The addresses that Schemason had before lead to the one it has now.
+const moved = ['schema-bindery/index.html', 'patterson/index.html'];
+for (const page of moved) assert.match(read(page), /http-equiv="refresh" content="0;\s*url=[^"]*\/schemason\/"/, `${page} doesn't forward`);
 
 // Links inside the site lead somewhere, and the ones to its own domain use https.
 const pages = readdirSync(dist, { recursive: true }).filter((name) => name.endsWith('.html'));
@@ -37,7 +41,7 @@ for (const page of pages) {
 }
 
 // Every page has a link preview with a picture that is there, and the article has its own.
-for (const page of pages) {
+for (const page of pages.filter((name) => !moved.includes(name))) {
   const image = read(page).match(/property="og:image" content="https:\/\/xiantrimble\.com(\/[^"]+)"/)?.[1];
   assert(image && isFile(image), `${page} has no picture for link previews`);
 }
